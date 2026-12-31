@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ground floor walkthrough</title>
+<meta name="claude:search" content="A 3D house you walk through in the browser, built from a ground-floor plan: four bedroom suites, lounge, drawing room, dining, two kitchens, entry porch, parking and garden. Look around furnished rooms, repaint walls, switch and dim the lamps, change the time of day, follow a guided tour or view the floor from above like a dollhouse. Virtual tour, 3D floor plan, interior design viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1b19);--ink:light-dark(#1f1b18,#f4efe8);--soft:light-dark(#6a625a,#b5aca1);--line:light-dark(#ddd6cc,#3d3833);--fill:light-dark(#f3eee6,#2c2825);--red:light-dark(#c8201f,#ff7565);--on:light-dark(#1f1b18,#f4efe8);--onink:light-dark(#fff,#1d1b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;overflow:hidden;background:#cfdde3;color:var(--ink);font:500 15px/1.4 Archivo,system-ui,sans-serif}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}#view:active{cursor:grabbing}
+#load{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:18px;color:#1f1b18;background:#e6ddd0}
+.card{position:absolute;background:var(--bg);border-radius:14px;box-shadow:0 6px 28px #0003}
+button,select{font:inherit;color:inherit;background:var(--fill);border:0;border-radius:9px;min-height:44px;padding:0 13px;cursor:pointer}select{width:100%;font-size:16px}
+button[aria-pressed=true]{background:var(--on);color:var(--onink)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}#view:focus-visible{outline:0}
+#head{left:16px;top:16px;padding:13px 18px 14px;max-width:min(330px,calc(100vw - 210px))}h1{font-size:25px;line-height:1.1;margin:0 0 3px;font-weight:650;letter-spacing:-.01em}#size{margin:0;color:var(--soft)}
+#map{left:16px;bottom:16px;padding:9px;width:166px}#plan{display:block;width:100%}
+.rm rect{fill:var(--bg)}.rm{cursor:pointer}.rm:hover rect{fill:var(--fill)}.rm.on rect{fill:light-dark(#ffd9cf,#6b2f28)}.rm[data-id=void]{pointer-events:none}.wl{stroke:var(--red);stroke-width:.85;fill:none}.st{stroke:var(--soft);stroke-width:.25;fill:none}.me{pointer-events:none}.me circle{fill:light-dark(#1231d6,#8ea2ff);stroke:var(--bg);stroke-width:.6}.cone{fill:light-dark(#1231d6,#8ea2ff);opacity:.28}
+#panel{right:16px;top:16px;width:292px;padding:15px 17px 17px;max-height:calc(100% - 32px);overflow:auto;display:grid;gap:13px}
+h2{font-size:17px;font-weight:650;margin:0}.lab{color:var(--soft);font-size:14px;margin:0 0 6px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}.seg button{padding:0 4px}
+.sws{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.sw,.sws input{width:100%;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;cursor:pointer}.sws input{border-radius:9px;background:none;box-shadow:none}.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--red)}#lamp{flex:none;width:64px}hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}.txt{background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:32px;text-align:start}
+#bar{left:50%;bottom:16px;transform:translateX(-50%);padding:7px;display:flex;gap:6px;white-space:nowrap}#edit{display:none}
+#hint{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);margin:0;padding:6px 13px;border-radius:9px;background:#1f1b18cc;color:#fff;font-size:14px;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none;transition:opacity .5s}
+#stick{position:absolute;left:22px;bottom:140px;width:108px;height:108px;border-radius:50%;background:#ffffff66;box-shadow:inset 0 0 0 2px #fff9;touch-action:none;display:none;place-items:center}#stick i{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0004}
+@media(pointer:coarse){body[data-mode=walk] #stick{display:grid}#map{bottom:auto;top:100px}}
+@media(max-width:1000px){#panel{display:none;top:auto;bottom:80px;right:12px;left:12px;width:auto;max-height:58%;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.open #panel{display:grid}.open #hint,.open #stick{display:none!important}#edit{display:block}#edit[aria-expanded=true]{background:var(--on);color:var(--onink)}#map{left:auto;right:12px;top:12px;bottom:auto;width:118px;padding:6px}#head{left:12px;top:12px}}
+@media(max-width:460px){#bar{width:calc(100vw - 24px)}#bar button{flex:1 1 auto;padding:0 7px;font-size:14px}h1{font-size:21px}#head{padding:10px 14px;max-width:calc(100vw - 154px)}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="3D view of the house"></canvas>
+<header id="head" class="card"><h1 id="name">Lounge</h1><p id="size"></p></header>
+<div id="map" class="card"><svg id="plan" viewBox="-1 -1 77 122" role="img" aria-label="Floor plan. Click a room to go there."></svg></div>
+<section id="panel" class="card" aria-label="Paint and lights">
+<div><p class="lab" id="rl">Go to a room</p><select id="room" aria-labelledby="rl"></select></div>
+<div><p class="lab">Time of day</p><div class="seg" id="time"></div></div>
+<h2 id="for">Lounge</h2>
+<div><p class="lab">Wall paint</p><div class="sws" id="wall"></div></div>
+<div id="featrow"><p class="lab" id="featlab">Feature wall</p><div class="sws" id="feature"></div></div>
+<div><p class="lab" id="ll">Lights</p><div class="row"><button id="lamp">On</button><input type="range" id="level" min="20" max="160" step="5" aria-label="Brightness"></div></div>
+<div class="seg" id="tone"></div>
+<div class="row"><button class="txt" id="reset">Reset this room</button><button class="txt" id="all">Switch the whole house off</button></div>
+</section>
+<p id="hint"></p><div id="stick" aria-hidden="true"><i></i></div>
+<nav id="bar" class="card" aria-label="View"><button id="walk">Walk</button><button id="model">Dollhouse</button><button id="tour" aria-pressed="false">Guided tour</button><button id="edit" aria-expanded="false">Paint and lights</button></nav>
+<div id="load">Building the house from the plan…</div>
+<script src="three.min.js"></script><script src="plan.js"></script><script src="furniture.js"></script><script src="house.js"></script><script src="main.js"></script>
+</body></html>
